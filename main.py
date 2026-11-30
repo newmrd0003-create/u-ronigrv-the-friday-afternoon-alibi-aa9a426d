@@ -15,8 +15,12 @@ def main():
     if not LINE.strip():
         raise SystemExit("line is blank")
     path = os.path.join(out_dir, "entry.txt")
+    os.makedirs(out_dir, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        if f.read() != LINE:
+            raise SystemExit("read-back mismatch")
 
 
 if __name__ == "__main__":
